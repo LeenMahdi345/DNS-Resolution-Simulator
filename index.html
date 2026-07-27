@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS Resolution Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>DNS Resolution Simulator</h1>
+    <p class="subtitle">An educational simulation of the DNS resolution process (Root &rarr; TLD &rarr; Authoritative)</p>
+  </header>
+
+  <!-- Tabs to switch between the Resolver view and the Admin Panel -->
+  <nav class="tabs">
+    <button type="button" id="tab-resolver" class="tab-btn active" data-tab="resolver">Resolver</button>
+    <button type="button" id="tab-admin" class="tab-btn" data-tab="admin">Admin Panel</button>
+  </nav>
+
+  <!-- ============ RESOLVER VIEW ============ -->
+  <main id="view-resolver" class="view active">
+
+    <section class="lookup-panel">
+      <h2>Lookup a Domain</h2>
+      <form id="lookup-form">
+        <input type="text" id="domain-input" placeholder="e.g. www.example.com" required>
+        <select id="type-input">
+          <option value="A">A</option>
+          <option value="MX">MX</option>
+          <option value="TXT">TXT</option>
+          <option value="CNAME">CNAME</option>
+          <option value="NS">NS</option>
+        </select>
+        <button type="submit">Resolve</button>
+      </form>
+    </section>
+
+    <section class="results-panel">
+      <h2>Resolution Steps</h2>
+      <ol id="hops-list" class="hops-list">
+        <li class="placeholder">Enter a domain above and click Resolve to see the step-by-step lookup.</li>
+      </ol>
+
+      <h2>Final Answer</h2>
+      <div id="final-answer" class="final-answer">
+        <p class="placeholder">No lookup performed yet.</p>
+      </div>
+    </section>
+
+    <section class="trace-panel">
+      <h2>Simulated <code>dig +trace</code> Output</h2>
+      <div id="dig-trace" class="dig-trace">
+        <p class="placeholder">No trace yet. Perform a lookup to generate one.</p>
+      </div>
+    </section>
+
+    <section class="cache-panel">
+      <h2>DNS Cache</h2>
+      <table class="cache-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Value</th>
+            <th>TTL Remaining</th>
+          </tr>
+        </thead>
+        <tbody id="cache-table-body">
+          <tr>
+            <td colspan="4" class="placeholder">Cache is empty.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- ============ ADMIN PANEL VIEW ============ -->
+  <main id="view-admin" class="view">
+
+    <section class="admin-panel">
+      <h2>Add / Edit Record</h2>
+      <form id="record-form" class="admin-form">
+        <label>Zone
+          <select id="admin-zone-select"></select>
+        </label>
+
+        <label>Hostname
+          <input type="text" id="admin-hostname" placeholder="e.g. www.example.com" required>
+        </label>
+
+        <label>Type
+          <select id="admin-type-select">
+            <option value="A">A</option>
+            <option value="CNAME">CNAME</option>
+            <option value="MX">MX</option>
+            <option value="TXT">TXT</option>
+            <option value="NS">NS</option>
+          </select>
+        </label>
+
+        <div id="admin-value-fields">
+          <label>IP address <input type="text" id="admin-value-simple" placeholder="93.184.216.34" required></label>
+        </div>
+
+        <label>TTL (seconds)
+          <input type="number" id="admin-ttl" value="3600" min="1" required>
+        </label>
+
+        <button type="submit">Save Record</button>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Existing Records</h2>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Zone</th>
+            <th>Hostname</th>
+            <th>Type</th>
+            <th>Value</th>
+            <th>TTL</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="admin-table-body">
+          <tr>
+            <td colspan="6" class="placeholder">No records yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="admin-panel">
+      <h2>Add New Zone</h2>
+      <form id="zone-form" class="admin-form">
+        <label>Zone name
+          <input type="text" id="new-zone-name" placeholder="e.g. mysite.com" required>
+        </label>
+
+        <label>Nameserver host
+          <input type="text" id="new-zone-ns-host" placeholder="ns1.mysite.com" required>
+        </label>
+
+        <label>Nameserver IP
+          <input type="text" id="new-zone-ns-ip" placeholder="203.0.113.10" required>
+        </label>
+
+        <button type="submit">Add Zone</button>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
